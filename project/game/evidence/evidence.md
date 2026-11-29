@@ -20,8 +20,8 @@ the two folders (see review-record.md).
 | Rejection, fallback, UI failure states, stale discard | `8e8f352` | `lab.py serve` modes validation / timeout, via the API and in the browser | validation and timeout both return fallback east (see table below) | API and browser observed 2026-11-29 in Edge; loading, unavailable server and stale/reset discard all pass (browser-checks.md) |
 | Own unit/integration checks (`node --test tests/*.test.mjs`) | `e03faed` | `npx tsc -p tsconfig.json`; `node --test tests/*.test.mjs` | tests 44, pass 44, fail 0 (29 supplied + 15 owned) | Observed 2026-11-27 |
 | Seeded failure diagnosed (request ID → event) | `39807dc` | `python lab.py serve --candidate project/game --mode validation\|timeout`; click Hint in the browser | Browser IDs hint-bb1ed443 (validation-failure) and hint-9a3252e5 (timeout) match their terminal events (below) | Observed 2026-11-29 in the browser (Edge) |
-| PR / local review decision | | | | **Pending reviewer (partner)** |
-| Release candidate in local host (URL, restart command) | | `python lab.py serve --candidate project/game --mode success` → http://127.0.0.1:4310 | | **Pending: run and record** |
+| PR / local review decision | PR #1, merge commit `518f0a5` | Opened PR #1 `p3-mageshwaran` → `master` on GitHub | PR #1 ("Update evidence: authorship, git history and pushed branch", 1 commit, 3 files, +31 −21) merged into `master` by me. No reviewer was assigned | PR observed 2026-11-29; **reviewer decision pending (partner)** |
+| Release candidate in local host (URL, restart command) | `4828903` | `python lab.py serve --candidate project/game --mode success` → http://127.0.0.1:4310. Restart: Ctrl+C, then run the same command again | Compiled (`tsc -p tsconfig.json`) and served on http://127.0.0.1:4310. A hint request gave `{"requestId":"hint-b6d94784","latencyMs":1.29,"outcome":"model-success","fallback":false}`. No errors | Observed 2026-11-29 |
 
 ## Bounded refactor
 
@@ -67,6 +67,5 @@ In both modes the browser and terminal request IDs matched.
 The `outcome` field tells the two failures apart, since both show the same fallback.
 
 Unfinished criteria (honest list):
-- The peer trace, the reviewer decision and the PR are pending a partner. Pairing is awaiting the trainer's answer.
-- The release candidate run isn't recorded yet (URL and restart command).
-- No hosted PR yet; the local review record (review-record.md) is used instead.
+- The peer trace and the reviewer decision are pending a partner. Pairing is awaiting the trainer's answer.
+- PR #1 was merged without a reviewer, so the review decision will be recorded after the merge.
