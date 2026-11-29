@@ -9,11 +9,11 @@ Git is not installed on this machine, so there are no commits. The base is the u
 |---|---|---|---|---|
 | Baseline (`make test CANDIDATE=project/game`) | n/a (no git) | `Copy-Item -Recurse starter project/game`; `npm ci` in project/game; `python lab.py test --candidate project/game` | tests 29, pass 29, fail 0, "PASS supplied adapter checks" | Observed 2026-11-27 |
 | Refactor: interface + normal/boundary tests | n/a | `npx tsc -p tsconfig.json`; `node --test tests/*.test.mjs` | `src/presentation.ts` added; 9 tests in `tests/presentation.test.mjs` pass | Observed |
-| Hint integrated (state unchanged after advice) | n/a | same | `browser/app.mjs` shows allowed moves + why the hint is permitted; unchanged posted state asserted in every `tests/hint-flow.test.mjs` case | Tests observed; **browser not yet observed** |
+| Hint integrated (state unchanged after advice) | n/a | same | `browser/app.mjs` shows allowed moves + why the hint is permitted; unchanged posted state asserted in every `tests/hint-flow.test.mjs` case | Tests observed; browser observed 2026-11-29 in Edge (browser-checks.md) |
 | Peer trace browser → adapter → validator → display | | | | **Not done: needs partner** |
-| Rejection, fallback, UI failure states, stale discard | n/a | `lab.py serve` modes validation / timeout via API | validation and timeout both return fallback east (see table below) | API observed; **browser checks pending (browser-checks.md)** |
+| Rejection, fallback, UI failure states, stale discard | n/a | `lab.py serve` modes validation / timeout via API | validation and timeout both return fallback east (see table below) | API and browser observed 2026-11-29 in Edge; loading, unavailable server and stale/reset discard all pass (browser-checks.md) |
 | Own unit/integration checks (`node --test tests/*.test.mjs`) | n/a | `npx tsc -p tsconfig.json`; `node --test tests/*.test.mjs` | tests 44, pass 44, fail 0 (29 supplied + 15 owned) | Observed 2026-11-27 |
-| Seeded failure diagnosed (request ID → event) | n/a | `node dist/server.js --mode validation\|timeout --port 4311 --events-file ...` + POST /api/hint | IDs match their events (below) | Observed via API; **repeat in the browser using the displayed ID** |
+| Seeded failure diagnosed (request ID → event) | n/a | `python lab.py serve --candidate project/game --mode validation\|timeout`; click Hint in the browser | Browser IDs hint-bb1ed443 (validation-failure) and hint-9a3252e5 (timeout) match their terminal events (below) | Observed 2026-11-29 in the browser (Edge) |
 | PR / local review decision | | | | **Pending reviewer (partner)** |
 | Release candidate in local host (URL, restart command) | | `python lab.py serve --candidate project/game --mode success` → http://127.0.0.1:4310 | | **Pending: run and record** |
 
@@ -49,18 +49,18 @@ Git is not installed on this machine, so there are no commits. The base is the u
 
 ## Failure linked to its event
 
-Observed 2026-11-27 by POSTing to the local host, not from the browser. **Repeat this in the browser, copy the displayed request ID and its terminal line, and replace these rows.**
+Observed 2026-11-29 in Microsoft Edge (http://127.0.0.1:4310). Each request ID was copied from the browser and matched to its terminal event line.
 
 | Mode | Browser request ID | Displayed result | Terminal event line | Cause |
 |---|---|---|---|---|
-| validation | hint-6646897f (API) | fallback east, "A permitted next move." | `{"requestId":"hint-6646897f","latencyMs":1.02,"outcome":"validation-failure","fallback":true}` | Stub offered north at (0,0), which is off the board, so validation rejected it |
-| timeout | hint-5bc396ad (API) | fallback east, "A permitted next move." | `{"requestId":"hint-5bc396ad","latencyMs":2003.8,"outcome":"timeout","fallback":true}` | Hanging client hit the 2000 ms deadline |
+| validation | hint-bb1ed443 | Suggested east, source fallback | `{"requestId":"hint-bb1ed443","latencyMs":1.4254000000000815,"outcome":"validation-failure","fallback":true}` | Stub offered north at (0,0), which is off the board. Validation rejected it and the game returned the fallback east move |
+| timeout | hint-9a3252e5 | Suggested east, source fallback | `{"requestId":"hint-9a3252e5","latencyMs":2014.5639,"outcome":"timeout","fallback":true}` | The request timed out after about 2 seconds (2000 ms deadline) and the game returned the fallback east move |
+
+In both modes the browser and terminal request IDs matched.
 
 The `outcome` field tells the two failures apart, since both show the same fallback.
 
 Unfinished criteria (honest list):
-- The real-browser checks in browser-checks.md haven't been observed.
-- The request-ID-to-event link hasn't been redone with an ID displayed in the browser.
 - The peer trace, the reviewer decision and the PR are pending a partner. Pairing is awaiting the trainer's answer.
 - The release candidate run isn't recorded yet (URL and restart command).
 - The human usefulness column in evaluation-record.md is still empty.
