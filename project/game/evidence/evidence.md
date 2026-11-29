@@ -63,5 +63,4 @@ The `outcome` field tells the two failures apart, since both show the same fallb
 Unfinished criteria (honest list):
 - The peer trace, the reviewer decision and the PR are pending a partner. Pairing is awaiting the trainer's answer.
 - The release candidate run isn't recorded yet (URL and restart command).
-- The human usefulness column in evaluation-record.md is still empty.
 - No git commits, because git is not installed.
