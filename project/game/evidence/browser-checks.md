@@ -3,7 +3,7 @@
 These checks were observed by me in a real browser session. The automated tests do not cover the DOM.
 
 - **Date observed:** 2026-11-29
-- **Browser (name + version):** Microsoft Edge _version: fill in from edge://settings/help_
+- **Browser (name + version):** Microsoft Edge 158.0.4370.45
 - **URL:** http://127.0.0.1:4310
 
 Start a mode from `labs/w3-10`: `python lab.py serve --candidate project/game --mode <mode>`, open
