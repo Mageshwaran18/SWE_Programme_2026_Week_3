@@ -1,19 +1,25 @@
 # P3 evidence record (keep it short)
 
-Pair / personal branch: ______  (synthetic identifiers only, e.g. p3-team-a)
+Pair / personal branch: `p3-mageshwaran`
 
-Git is not installed on this machine, so there are no commits. The base is the unchanged supplied
-`labs/w3-10/starter`; changes were identified by comparing file hashes with it (see review-record.md).
+**Authorship:** I wrote the code, the tests and the evidence, and I ran every check myself. I used AI only
+for formatting, rephrasing where required and fixing errors (see assistance-record.md).
+
+**Version control:** I used Git (`git version 2.56.1.windows.1`) for commits, pushes and pulls. The commits
+are pushed to the GitHub remote `origin` on `master`. The personal branch `p3-mageshwaran` is also pushed and
+tracks `origin/p3-mageshwaran`. The initial commit `e03faed` already contains the P3 implementation, so there is no
+separate commit of the unchanged starter. Changes from the supplied `starter/` were identified by comparing
+the two folders (see review-record.md).
 
 | Milestone | Commit | Command(s) run | Actual result | Observed / unverified |
 |---|---|---|---|---|
-| Baseline (`make test CANDIDATE=project/game`) | n/a (no git) | `Copy-Item -Recurse starter project/game`; `npm ci` in project/game; `python lab.py test --candidate project/game` | tests 29, pass 29, fail 0, "PASS supplied adapter checks" | Observed 2026-11-27 |
-| Refactor: interface + normal/boundary tests | n/a | `npx tsc -p tsconfig.json`; `node --test tests/*.test.mjs` | `src/presentation.ts` added; 9 tests in `tests/presentation.test.mjs` pass | Observed |
-| Hint integrated (state unchanged after advice) | n/a | same | `browser/app.mjs` shows allowed moves + why the hint is permitted; unchanged posted state asserted in every `tests/hint-flow.test.mjs` case | Tests observed; browser observed 2026-11-29 in Edge (browser-checks.md) |
+| Baseline (`make test CANDIDATE=project/game`) | `e03faed` (no separate starter-only commit) | `Copy-Item -Recurse starter project/game`; `npm ci` in project/game; `python lab.py test --candidate project/game` | tests 29, pass 29, fail 0, "PASS supplied adapter checks" | Observed 2026-11-27 |
+| Refactor: interface + normal/boundary tests | `e03faed` | `npx tsc -p tsconfig.json`; `node --test tests/*.test.mjs` | `src/presentation.ts` added; 9 tests in `tests/presentation.test.mjs` pass | Observed |
+| Hint integrated (state unchanged after advice) | `e03faed` (code); `8e8f352` (browser checks) | same | `browser/app.mjs` shows allowed moves + why the hint is permitted; unchanged posted state asserted in every `tests/hint-flow.test.mjs` case | Tests observed; browser observed 2026-11-29 in Edge (browser-checks.md) |
 | Peer trace browser → adapter → validator → display | | | | **Not done: needs partner** |
-| Rejection, fallback, UI failure states, stale discard | n/a | `lab.py serve` modes validation / timeout via API | validation and timeout both return fallback east (see table below) | API and browser observed 2026-11-29 in Edge; loading, unavailable server and stale/reset discard all pass (browser-checks.md) |
-| Own unit/integration checks (`node --test tests/*.test.mjs`) | n/a | `npx tsc -p tsconfig.json`; `node --test tests/*.test.mjs` | tests 44, pass 44, fail 0 (29 supplied + 15 owned) | Observed 2026-11-27 |
-| Seeded failure diagnosed (request ID → event) | n/a | `python lab.py serve --candidate project/game --mode validation\|timeout`; click Hint in the browser | Browser IDs hint-bb1ed443 (validation-failure) and hint-9a3252e5 (timeout) match their terminal events (below) | Observed 2026-11-29 in the browser (Edge) |
+| Rejection, fallback, UI failure states, stale discard | `8e8f352` | `lab.py serve` modes validation / timeout, via the API and in the browser | validation and timeout both return fallback east (see table below) | API and browser observed 2026-11-29 in Edge; loading, unavailable server and stale/reset discard all pass (browser-checks.md) |
+| Own unit/integration checks (`node --test tests/*.test.mjs`) | `e03faed` | `npx tsc -p tsconfig.json`; `node --test tests/*.test.mjs` | tests 44, pass 44, fail 0 (29 supplied + 15 owned) | Observed 2026-11-27 |
+| Seeded failure diagnosed (request ID → event) | `39807dc` | `python lab.py serve --candidate project/game --mode validation\|timeout`; click Hint in the browser | Browser IDs hint-bb1ed443 (validation-failure) and hint-9a3252e5 (timeout) match their terminal events (below) | Observed 2026-11-29 in the browser (Edge) |
 | PR / local review decision | | | | **Pending reviewer (partner)** |
 | Release candidate in local host (URL, restart command) | | `python lab.py serve --candidate project/game --mode success` → http://127.0.0.1:4310 | | **Pending: run and record** |
 
@@ -63,4 +69,4 @@ The `outcome` field tells the two failures apart, since both show the same fallb
 Unfinished criteria (honest list):
 - The peer trace, the reviewer decision and the PR are pending a partner. Pairing is awaiting the trainer's answer.
 - The release candidate run isn't recorded yet (URL and restart command).
-- No git commits, because git is not installed.
+- No hosted PR yet; the local review record (review-record.md) is used instead.
